@@ -1,0 +1,58 @@
+/* Maze Linux theme for Mullvad Browser: logo.
+ *
+ * Mullvad's M on a flat #0b0b0b badge instead of the navy one. Kept apart from
+ * maze-chrome.css so it can be turned off: maze-theme.cfg loads this file only
+ * while the apply script has the logo on (LOGO=1, the default, in
+ * /etc/maze-mullvad-browser-theme.conf). Same @-moz-document scoping, web
+ * pages never see it.
+ */
+
+@-moz-document url-prefix("chrome://browser/content/browser.xhtml") {
+  /* Maze badge instead of Mullvad's navy one on the start page tab. */
+  .tab-icon-image:is([src*="branding/content/icon"], [src*="about:mullvad-browser"],
+                    [src*="about:home"], [src*="about:newtab"]) {
+    content: url("@MAZE_LOGO@") !important;
+  }
+  #identity-box.chromeUI #identity-icon {
+    list-style-image: url("@MAZE_LOGO@") !important;
+  }
+}
+
+@-moz-document url("about:mullvad-browser"), url("about:home"), url("about:newtab") {
+  /* The page's CSP only allows chrome: URLs, so the Maze badge is drawn
+   * with gradients and the M from about-logo.svg as clip paths (56px). */
+  #heading-container {
+    position: relative !important;
+  }
+  #heading-container::before,
+  #heading-container::after {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline-start: 0 !important;
+    top: calc(50% - 28px) !important;
+    width: 56px !important;
+    height: 56px !important;
+  }
+  #heading-container::before {
+    border-radius: 5.5px !important;
+    background: #0b0b0b !important;
+  }
+  #heading-container::after {
+    background: radial-gradient(circle at 50% 59.7%, #5c4410 0%, #6e5212 47%, #7d5e14 68%) !important;
+    clip-path: path("M16.62 7.38H8.31V48.4H16.62V26.96L22.31 37.79H33.69L39.38 26.96V48.4H47.69V7.38H39.38L28 28.93L16.62 7.38Z") !important;
+  }
+  #heading-logo {
+    position: relative !important;
+    z-index: 1 !important;
+    object-position: -9999px 0 !important;
+    background: linear-gradient(to right, #fddf00 0%, #f8a912 70%, #d59c14 100%) !important;
+    clip-path: path("M16.62 11.76H8.31V48.4H16.62V26.96L22.31 37.79H33.69L39.38 26.96V48.4H47.69V11.76H39.38L28 33.3L16.62 11.76Z") !important;
+  }
+}
+
+@-moz-document url-prefix("chrome://browser/content/aboutDialog.xhtml") {
+  #leftBox {
+    background-image: url("@MAZE_LOGO@") !important;
+    background-size: 192px 192px !important;
+  }
+}

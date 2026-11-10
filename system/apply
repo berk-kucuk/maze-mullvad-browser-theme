@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# maze-mullvad-browser-theme apply — Mullvad Browser'a Maze logosunu uygular:
+#   * hicolor/<boyut>/apps/mullvad-browser.png: uygulama menusu ikonu
+#   * /opt/mullvad-browser/browser/chrome/icons/default/default<boyut>.png:
+#     pencere ikonu
+#   * $STATE/logo-on: maze-theme.cfg bunu gorunce maze-logo.css'i de yukler
+#     (sekme, adres cubugu, baslangic sayfasi ve Hakkinda penceresindeki logo)
+#
+# Siyah arayuzun kendisi (maze-chrome.css) paketin kendi dosyasi, burada bir
+# sey yapmaya gerek yok. Bu script sadece mullvad-browser paketine ait ikonlari
+# degistirir; pacman baska paketin dosyasini ezmeye izin vermedigi icin bunlar
+# kurulumdan sonra degistirilir.
+#
+# Root olarak calisir: paket kurulunca/guncellenince (.install) ve
+# mullvad-browser her kurulup guncellendiginde (pacman hook) cagrilir.
+# Mullvad'in ikonlarinin temiz kopyalari $STATE altinda tutulur; restore
+# bunlarla geri yukler. /etc/maze-mullvad-browser-theme.conf icinde LOGO=0
+# olursa Mullvad'in kendi logosu kalir, sadece siyah arayuz uygulanir.
+set -euo pipefail
+LIB="${MBT_LIB:-/usr/lib/maze-mullvad-browser-theme}"
+SHARE="${MBT_SHARE:-/usr/share/maze-mullvad-browser-theme}"
+STATE="${MBT_STATE:-/var/lib/maze-mullvad-browser-theme}"
+BROWSER="${MBT_BROWSER:-/opt/mullvad-browser}"
+HICOLOR="${MBT_HICOLOR:-/usr/share/icons/hicolor}"
+CONF="${MBT_CONF:-/etc/maze-mullvad-browser-theme.conf}"
+
+LOGO=1
+# shellcheck disable=SC1090
+[[ -f "$CONF" ]] && . "$CONF"
+
+[[ -d "$BROWSER" ]] || { echo "maze-mullvad-browser-theme: $BROWSER yok, atlaniyor"; exit 0; }
+
+if [[ "$LOGO" == 0 ]]; then
+    # Daha once uygulandiysa Mullvad'in ikonlarini geri koy.
+    bash "$LIB/restore"
+    exit 0
+fi
+
+install -dm755 "$STATE"
+
+# Bir Mullvad dosyasini bizim surumuyle degistirir. Yerindeki dosya zaten bizimse
+# yedegin uzerine yazmaz, yoksa orijinal kaybolur.
+backup_if_theirs() {  # <dosya> <yedek> <bizim hash dosyamiz>
+    local file="$1" orig="$2" ours="$3"
+    if [[ ! -f "$ours" || "$(sha256sum "$file" | cut -d' ' -f1)" != "$(cat "$ours")" ]]; then
+        install -Dm644 "$file" "$orig"
+    fi
+}
+
+replace() {  # <bizim png> <hedef> <state alt dizini> <boyut>
+    local png="$1" target="$2" dir="$STATE/$3" size="$4"
+    [[ -f "$target" ]] || return 0
+    backup_if_theirs "$target" "$dir/${size}.png.orig" "$dir/${size}.sha256"
+    install -m644 "$png" "$target"
+    sha256sum "$target" | cut -d' ' -f1 > "$dir/${size}.sha256"
+}
+
+for png in "$SHARE"/appicon/*.png; do
+    [[ -e "$png" ]] || continue
+    size="$(basename "$png" .png)"
+    replace "$png" "$HICOLOR/${size}x${size}/apps/mullvad-browser.png" hicolor "$size"
+    replace "$png" "$BROWSER/browser/chrome/icons/default/default${size}.png" window "$size"
+done
+command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -qtf "$HICOLOR" 2>/dev/null || true
+
+touch "$STATE/logo-on"
+echo "maze-mullvad-browser-theme: uygulandi (Mullvad Browser'i yeniden baslat)"

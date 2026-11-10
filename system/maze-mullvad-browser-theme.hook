@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = mullvad-browser
+
+[Action]
+Description = Applying the Maze logo to Mullvad Browser...
+When = PostTransaction
+Exec = /usr/lib/maze-mullvad-browser-theme/apply

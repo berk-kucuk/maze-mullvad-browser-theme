@@ -1,0 +1,16 @@
+post_install() {
+    /usr/lib/maze-mullvad-browser-theme/apply
+}
+
+post_upgrade() {
+    # New icons in this release: re-apply over Mullvad's clean copies.
+    /usr/lib/maze-mullvad-browser-theme/apply
+}
+
+pre_remove() {
+    /usr/lib/maze-mullvad-browser-theme/restore
+}
+
+post_remove() {
+    rm -rf /var/lib/maze-mullvad-browser-theme
+}

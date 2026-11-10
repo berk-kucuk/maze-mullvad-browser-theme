@@ -1,0 +1,311 @@
+/* Maze Linux OLED theme for Mullvad Browser.
+ *
+ * Loaded as a user sheet by maze-theme.cfg. Everything is inside
+ * @-moz-document blocks that only match the browser's own pages, so web
+ * content is never styled. Same grays as maze-mullvad-theme (Mullvad VPN):
+ * #000 behind everything, #0b0b0b for bars, slightly lighter for fields,
+ * hover and selection; Maze blue (#3c78ff, MazeDark.colors) as the accent.
+ */
+
+@-moz-document url-prefix("chrome://browser/content/browser.xhtml") {
+  :root {
+    --maze-bg: #000000;
+    --maze-bar: #0b0b0b;
+    --maze-raised: #141414;
+    --maze-field: #161616;
+    --maze-hover: #222222;
+    --maze-active: #2c2c2c;
+    --maze-border: #262626;
+    --maze-text: #ececec;
+    --maze-text-dim: #8c8c8c;
+    --maze-accent: #3c78ff;
+    --maze-accent-hover: #5a8cff;
+    --maze-link: #7aa2ff;
+
+    color-scheme: dark !important;
+
+    --toolbox-background-color: var(--maze-bg) !important;
+    --toolbox-background-color-inactive: var(--maze-bg) !important;
+    --toolbox-text-color: var(--maze-text) !important;
+    --toolbox-text-color-inactive: var(--maze-text-dim) !important;
+    --toolbar-background-color: var(--maze-bar) !important;
+    --toolbar-text-color: var(--maze-text) !important;
+    --toolbar-field-background-color: var(--maze-field) !important;
+    --toolbar-field-background-color-focus: var(--maze-raised) !important;
+    --toolbar-field-text-color: var(--maze-text) !important;
+    --toolbar-field-text-color-focus: var(--maze-text) !important;
+    --toolbar-field-border-color: transparent !important;
+    --toolbar-field-border-color-focus: var(--maze-accent) !important;
+    --toolbarseparator-color: var(--maze-border) !important;
+    --toolbarbutton-icon-fill: var(--maze-text) !important;
+    --toolbarbutton-background-color-hover: var(--maze-hover) !important;
+    --toolbarbutton-background-color-active: var(--maze-active) !important;
+    --toolbarbutton-icon-fill-attention: var(--maze-accent-hover) !important;
+    --tabs-navbar-separator-color: transparent !important;
+    --chrome-content-separator-color: var(--maze-border) !important;
+
+    --tab-background-color-selected: var(--maze-bar) !important;
+    --tab-background-color-hover: var(--maze-raised) !important;
+    --tab-selected-textcolor: var(--maze-text) !important;
+    --tab-selected-outline-color: var(--maze-border) !important;
+    --tab-hover-outline-color: transparent !important;
+    --tabpanel-background-color: var(--maze-bg) !important;
+
+    --background-color-canvas: var(--maze-bar) !important;
+    --background-color-box: var(--maze-raised) !important;
+    --background-color-list-item-hover: var(--maze-hover) !important;
+    --panel-background-color: var(--maze-bar) !important;
+    --panel-text-color: var(--maze-text) !important;
+    --panel-border-color: var(--maze-border) !important;
+    --arrowpanel-background: var(--maze-bar) !important;
+    --arrowpanel-color: var(--maze-text) !important;
+    --arrowpanel-border-color: var(--maze-border) !important;
+    --arrowpanel-dimmed: var(--maze-hover) !important;
+    --arrowpanel-dimmed-further: var(--maze-active) !important;
+    --card-background-color: var(--maze-raised) !important;
+    --card-border-color: var(--maze-border) !important;
+    --border-color: var(--maze-border) !important;
+    --text-color: var(--maze-text) !important;
+    --text-color-deemphasized: var(--maze-text-dim) !important;
+
+    --button-background-color: var(--maze-field) !important;
+    --button-background-color-hover: var(--maze-hover) !important;
+    --button-background-color-active: var(--maze-active) !important;
+    --button-background-color-primary: var(--maze-accent) !important;
+    --button-background-color-primary-hover: var(--maze-accent-hover) !important;
+    --button-background-color-primary-active: var(--maze-accent) !important;
+    --button-text-color-primary: #ffffff !important;
+    --button-text-color-primary-hover: #ffffff !important;
+    --button-text-color-primary-active: #ffffff !important;
+    --color-accent-primary: var(--maze-accent) !important;
+    --color-accent-primary-hover: var(--maze-accent-hover) !important;
+    --color-accent-primary-active: var(--maze-accent) !important;
+    --focus-outline-color: var(--maze-accent) !important;
+    --link-color: var(--maze-link) !important;
+
+    --urlbarView-result-button-selected-background-color: var(--maze-accent) !important;
+    --urlbarView-secondary-text-color: var(--maze-text-dim) !important;
+    --urlbar-box-background-color: var(--maze-hover) !important;
+    --urlbar-box-background-color-focus: var(--maze-hover) !important;
+    --urlbar-box-background-color-hover: var(--maze-active) !important;
+    --urlbar-box-text-color: var(--maze-text) !important;
+    --urlbar-box-text-color-hover: var(--maze-text) !important;
+    --urlbar-box-hover-background-color: var(--maze-active) !important;
+    --urlbar-box-active-background-color: var(--maze-active) !important;
+    --sidebar-background-color: var(--maze-bg) !important;
+    --sidebar-text-color: var(--maze-text) !important;
+
+    --message-bar-background-color: var(--maze-raised) !important;
+    --message-bar-text-color: var(--maze-text) !important;
+    --message-bar-border-color: var(--maze-border) !important;
+    --message-bar-icon-color: var(--maze-accent-hover) !important;
+
+    --lwt-accent-color: var(--maze-bg) !important;
+    --lwt-accent-color-inactive: var(--maze-bg) !important;
+    --lwt-text-color: var(--maze-text) !important;
+  }
+
+  #navigator-toolbox {
+    background-color: var(--maze-bg) !important;
+    border-bottom-color: var(--maze-border) !important;
+  }
+
+  #nav-bar,
+  #PersonalToolbar,
+  #toolbar-menubar {
+    background-color: var(--maze-bar) !important;
+    color: var(--maze-text) !important;
+  }
+  #TabsToolbar,
+  #titlebar {
+    background-color: var(--maze-bg) !important;
+  }
+
+  #urlbar,
+  #searchbar {
+    --toolbar-field-background-color: var(--maze-field) !important;
+    --toolbar-field-focus-background-color: var(--maze-raised) !important;
+  }
+  #urlbar-background,
+  .urlbar-background {
+    background-color: var(--maze-field) !important;
+    border-color: transparent !important;
+  }
+  #urlbar[focused] #urlbar-background,
+  #urlbar[open] #urlbar-background,
+  #urlbar[focused] .urlbar-background,
+  #urlbar[open] .urlbar-background {
+    background-color: var(--maze-raised) !important;
+    outline-color: var(--maze-accent) !important;
+  }
+  .urlbarView-row[selected] {
+    background-color: var(--maze-active) !important;
+  }
+
+  .tab-background:is([selected], [multiselected]) {
+    background-color: var(--maze-bar) !important;
+    background-image: none !important;
+  }
+  .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected], [multiselected]) {
+    background-color: var(--maze-raised) !important;
+  }
+  .tabbrowser-tab[selected] .tab-label {
+    color: var(--maze-text) !important;
+  }
+  .tab-line,
+  .tabbrowser-tab[selected] .tab-background::before {
+    background-color: var(--maze-accent) !important;
+  }
+
+  #tabbrowser-tabpanels,
+  #tabbrowser-tabbox,
+  #browser,
+  .browserStack,
+  #appcontent {
+    background-color: var(--maze-bg) !important;
+  }
+
+  /* Letterboxing: the margin Mullvad draws around the page. */
+  .letterboxing .browserContainer,
+  .letterboxing .browserStack {
+    background: var(--maze-bg) !important;
+  }
+
+  panel,
+  menupopup,
+  .panel-arrowcontent,
+  .panel-subview-body,
+  panelview {
+    --panel-background: var(--maze-bar) !important;
+    --panel-color: var(--maze-text) !important;
+    --panel-border-color: var(--maze-border) !important;
+    --menu-background-color: var(--maze-bar) !important;
+    --menu-color: var(--maze-text) !important;
+    --menu-border-color: var(--maze-border) !important;
+    --menuitem-hover-background-color: var(--maze-hover) !important;
+  }
+
+  #sidebar-box,
+  #sidebar-main,
+  sidebar-main,
+  #sidebar-header {
+    background-color: var(--maze-bg) !important;
+    color: var(--maze-text) !important;
+  }
+
+  findbar,
+  .browserContainer > findbar {
+    background-color: var(--maze-bar) !important;
+    color: var(--maze-text) !important;
+    border-top-color: var(--maze-border) !important;
+  }
+}
+
+/* Mullvad Browser's start page (about:mullvad-browser). */
+@-moz-document url("about:mullvad-browser"), url("about:home"), url("about:newtab"), url("about:blank") {
+  :root {
+    background: #000000 !important;
+    color: #ececec !important;
+    --link-color: #7aa2ff !important;
+    --link-color-hover: #9bbaff !important;
+    --link-color-active: #3c78ff !important;
+    --focus-outline-color: #3c78ff !important;
+  }
+  #header::after {
+    content: "Customized for Maze Linux" !important;
+    justify-self: center !important;
+    padding: 4px 12px !important;
+    border: 1px solid #262626 !important;
+    border-radius: 999px !important;
+    background-color: #0b0b0b !important;
+    color: #8c8c8c !important;
+    font-size: 0.85em !important;
+    letter-spacing: 0.04em !important;
+  }
+  #footer {
+    background-color: #0b0b0b !important;
+    border-block-start: 1px solid #262626 !important;
+  }
+}
+
+/* Help > About Mullvad Browser. */
+@-moz-document url-prefix("chrome://browser/content/aboutDialog.xhtml") {
+  :root {
+    --about-dialog-background-color: #000000 !important;
+    --about-dialog-background-color-bottom: #0b0b0b !important;
+    --about-dialog-text-color: #ececec !important;
+    --about-dialog-text-color-trademark: #8c8c8c !important;
+  }
+  #detailsBox::before {
+    content: "Customized for Maze Linux";
+    display: block;
+    margin-block-end: 0.6em;
+    color: #7aa2ff;
+    font-weight: 600;
+  }
+}
+
+/* Settings, add-ons and the other built-in pages. */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"),
+               url-prefix("about:addons"), url-prefix("about:downloads"),
+               url-prefix("about:config"), url-prefix("about:support"),
+               url-prefix("about:about"), url-prefix("about:profiles"),
+               url-prefix("about:rights"), url-prefix("about:license"),
+               url-prefix("about:logins"), url-prefix("about:certificate"),
+               url-prefix("about:neterror"), url-prefix("about:certerror"),
+               url-prefix("about:tabcrashed"), url-prefix("about:sessionrestore"),
+               url-prefix("chrome://browser/content/places/"),
+               url-prefix("chrome://global/content/commonDialog"),
+               url-prefix("chrome://browser/content/pageinfo/"),
+               url-prefix("chrome://mozapps/content/") {
+  :root {
+    color-scheme: dark !important;
+    --background-color-canvas: #000000 !important;
+    --in-content-page-background: #000000 !important;
+    --in-content-page-color: #ececec !important;
+    --in-content-box-background: #0b0b0b !important;
+    --in-content-box-border-color: #262626 !important;
+    --background-color-box: #0b0b0b !important;
+    --background-color-list-item-hover: #222222 !important;
+    --card-background-color: #0b0b0b !important;
+    --card-border-color: #262626 !important;
+    --border-color: #262626 !important;
+    --border-color-deemphasized: #1c1c1c !important;
+    --text-color: #ececec !important;
+    --text-color-deemphasized: #8c8c8c !important;
+    --table-background-color: #0b0b0b !important;
+    --table-row-background-color: #0b0b0b !important;
+    --table-row-background-color-alternate: #141414 !important;
+    --table-header-background-color: #141414 !important;
+    --button-background-color: #161616 !important;
+    --button-background-color-hover: #222222 !important;
+    --button-background-color-active: #2c2c2c !important;
+    --button-background-color-primary: #3c78ff !important;
+    --button-background-color-primary-hover: #5a8cff !important;
+    --button-background-color-primary-active: #3c78ff !important;
+    --button-text-color-primary: #ffffff !important;
+    --button-text-color-primary-hover: #ffffff !important;
+    --button-text-color-primary-active: #ffffff !important;
+    --input-text-border-color: #2c2c2c !important;
+    --color-accent-primary: #3c78ff !important;
+    --color-accent-primary-hover: #5a8cff !important;
+    --color-accent-primary-active: #3c78ff !important;
+    --focus-outline-color: #3c78ff !important;
+    --link-color: #7aa2ff !important;
+    --link-color-hover: #9bbaff !important;
+    --panel-background-color: #0b0b0b !important;
+    --panel-border-color: #262626 !important;
+    --message-bar-background-color: #141414 !important;
+    --message-bar-text-color: #ececec !important;
+    --message-bar-border-color: #262626 !important;
+    background-color: #000000 !important;
+    color: #ececec !important;
+  }
+
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+  textarea,
+  search-textbox {
+    background-color: #141414 !important;
+    color: #ececec !important;
+  }
+}

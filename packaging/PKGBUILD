@@ -1,0 +1,56 @@
+# Maintainer: Berk Kucuk <dev.berkkucukk@gmail.com>
+#
+# LOCAL-BUILD PKGBUILD — see ../build-pkg.sh, which writes `pkgver` and drops
+# `maze-mullvad-browser-theme-$pkgver.tar.gz` (with the icons already rendered)
+# next to this file before invoking makepkg.
+
+pkgname=maze-mullvad-browser-theme
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Maze look for Mullvad Browser — black (#000/#0b0b0b) interface, Maze blue accent, black-badge logo"
+arch=('any')
+url="https://mazelinux.berkkucukk.com.tr"
+license=('GPL-3.0-only' 'MPL-2.0')
+install=maze-mullvad-browser-theme.install
+backup=('etc/maze-mullvad-browser-theme.conf')
+
+# Formerly the all-in-one maze-mullvad-browser package (browser and theme
+# together). Now the browser is the stock mullvad-browser package and this one
+# only adds the theme on top.
+replaces=('maze-mullvad-browser')
+conflicts=('maze-mullvad-browser')
+
+depends=(
+    'mullvad-browser'   # the browser this themes (/opt/mullvad-browser, hicolor icons)
+    'coreutils'
+)
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+_browser=/opt/mullvad-browser
+
+package() {
+    cd "$srcdir/$pkgname-${pkgver}"
+
+    # Theme files: new files next to the browser, owned by this package
+    install -Dm644 system/maze-theme.js "$pkgdir$_browser/defaults/pref/maze-theme.js"
+    install -Dm644 system/maze-theme.cfg "$pkgdir$_browser/maze-theme.cfg"
+    install -Dm644 system/maze-chrome.css "$pkgdir$_browser/maze/maze-chrome.css"
+    sed "s|@MAZE_LOGO@|file://$_browser/maze/maze-logo.svg|g" system/maze-logo.css \
+        > maze-logo.built.css
+    install -Dm644 maze-logo.built.css "$pkgdir$_browser/maze/maze-logo.css"
+    install -Dm644 system/maze-logo.svg "$pkgdir$_browser/maze/maze-logo.svg"
+
+    # Applied over mullvad-browser's own icons by apply (see the hook)
+    install -Dm755 system/apply "$pkgdir/usr/lib/$pkgname/apply"
+    install -Dm755 system/restore "$pkgdir/usr/lib/$pkgname/restore"
+    install -Dm644 system/maze-mullvad-browser-theme.hook \
+        "$pkgdir/usr/share/libalpm/hooks/maze-mullvad-browser-theme.hook"
+    install -dm755 "$pkgdir/usr/share/$pkgname/appicon"
+    install -m644 appicon/*.png "$pkgdir/usr/share/$pkgname/appicon/"
+    install -Dm644 system/maze-mullvad-browser-theme.conf "$pkgdir/etc/maze-mullvad-browser-theme.conf"
+
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/docs/images" docs/images/*.png
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
