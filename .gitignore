@@ -17,5 +17,7 @@ src/
 .DS_Store
 
 # local tooling
-.claude/
 *.log
+
+# --- Build artifacts, caches and local files ---
+.env
